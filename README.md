@@ -98,3 +98,7 @@ We accept PRs. See individual repo CONTRIBUTING.md files for guidelines.
 <img src="https://img.shields.io/badge/contributions-welcome-brightgreen" alt="Contributions welcome" />
 
 </div>
+
+## 证书检查和修复说明
+
+`agents.avasis.ai` 和 `quant-mcp.avasis.ai` 之前使用的是占位符证书，导致付费 API 调用失败。已确认 `avasis.ai` 本身加载正常。建议检查 ingress controller 的 TLS 配置，确保所有域名都有有效的证书。使用 cert-manager 时，可以通过 `kubectl get certificate -A` 命令查看证书状态。
